@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MyGrowthAgency | Creator Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#050b17;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#2563eb55,transparent 35%),radial-gradient(circle at 90% 40%,#22d3ee33,transparent 30%);z-index:-2}
+body:after{content:"";position:fixed;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;z-index:-1}
+.container{width:90%;max-width:1150px;margin:auto}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:99;background:#050b17cc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+nav{height:76px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.1rem}
+.logo span{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;box-shadow:0 0 35px #2563eb88}
+.nav-links{display:flex;gap:26px;align-items:center;color:#c7d2fe;font-weight:700;font-size:.95rem}
+.nav-links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:999px;font-weight:900;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:linear-gradient(135deg,#2563eb,#22d3ee);box-shadow:0 20px 50px #2563eb55}
+.secondary{border:1px solid #ffffff22;background:#ffffff12}
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:70px 0}
+.eyebrow{color:#93c5fd;text-transform:uppercase;font-size:.78rem;font-weight:900;letter-spacing:.12em;margin-bottom:18px}
+h1{font-size:clamp(3.2rem,7vw,6.8rem);line-height:.9;letter-spacing:-.08em;margin-bottom:25px}
+h2{font-size:clamp(2.2rem,4vw,4.2rem);line-height:1;letter-spacing:-.06em}
+p{color:#b9c7e8;line-height:1.7}
+.hero p{font-size:1.15rem;max-width:680px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tags span{border:1px solid #ffffff22;background:#ffffff0d;padding:10px 14px;border-radius:999px;color:#dbeafe;font-weight:700;font-size:.9rem}
+.visual{background:linear-gradient(180deg,#ffffff1f,#ffffff08);border:1px solid #ffffff22;border-radius:38px;padding:18px;box-shadow:0 35px 100px #0008;transform:rotate(2deg)}
+.screen{background:#071227;border:1px solid #ffffff18;border-radius:28px;padding:28px;min-height:430px;position:relative;overflow:hidden}
+.screen:after{content:"";position:absolute;inset:auto -20% -30% -20%;height:210px;background:radial-gradient(circle,#2563eb,transparent 65%);opacity:.35}
+.screen h3{font-size:2rem;margin:15px 0 25px}
+.metric{display:flex;justify-content:space-between;margin-bottom:14px;padding:16px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff18;position:relative;z-index:1}
+.metric strong{color:#e0f2fe}
+section{padding:90px 0}
+.statement{text-align:center;background:#ffffff08;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}
+.statement p{max-width:760px;margin:20px auto 0;font-size:1.1rem}
+.grid{display:grid;gap:18px}
+.services-grid{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,#ffffff12,#ffffff07);border:1px solid #ffffff1f;border-radius:28px;padding:28px;box-shadow:0 25px 80px #0004;transition:.25s}
+.card:hover{transform:translateY(-8px);background:#ffffff18}
+.card small{color:#22d3ee;font-weight:900}
+.card h3{font-size:1.35rem;margin:16px 0 10px}
+.wide{grid-column:span 2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:35px}
+.step{position:relative;padding-top:55px}
+.dot{position:absolute;top:0;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#22d3ee);box-shadow:0 0 35px #22d3ee88}
+.dream-box{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:linear-gradient(135deg,#ffffff14,#ffffff08);border:1px solid #ffffff22;border-radius:34px;padding:45px}
+ul{list-style:none;display:grid;gap:14px}
+li{color:#dbeafe;background:#ffffff0f;border:1px solid #ffffff18;border-radius:18px;padding:16px;font-weight:700}
+li:before{content:"✓";color:#22d3ee;margin-right:10px;font-weight:900}
+.team-grid{grid-template-columns:repeat(3,1fr)}
+.avatar{width:74px;height:74px;border-radius:24px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;font-weight:900;font-size:1.4rem;margin-bottom:20px}
+.role{color:#93c5fd;font-weight:900;margin-bottom:12px}
+.form-section{background:#ffffff08;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}
+.form-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px}
+form{background:linear-gradient(180deg,#ffffff14,#ffffff08);border:1px solid #ffffff22;border-radius:30px;padding:25px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,textarea{width:100%;padding:16px;border-radius:16px;border:1px solid #ffffff22;background:#050b17cc;color:white;font:inherit}
+textarea{min-height:115px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 4px #2563eb33}
+.note{font-size:.85rem}
+.call-box{text-align:center;background:linear-gradient(135deg,#2563eb33,#22d3ee22);border:1px solid #ffffff22;border-radius:34px;padding:60px 25px}
+.call-box p{max-width:680px;margin:20px auto 30px}
+details{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:22px;padding:20px}
+summary{cursor:pointer;font-weight:900}
+details p{margin-top:12px}
+footer{border-top:1px solid #ffffff18;padding:35px 0;color:#b9c7e8}
+.footer-inner{display:flex;justify-content:space-between;gap:25px}
+.footer-inner div:last-child{text-align:right;display:grid;gap:8px}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+.hero,.form-layout,.dream-box{grid-template-columns:1fr}
+.services-grid,.timeline,.team-grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.nav-links{display:none}
+.visual{transform:none}
+.footer-inner{flex-direction:column}
+.footer-inner div:last-child{text-align:left}
+.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+<a href="#" class="logo"><span>MG</span> MyGrowthAgency</a>
+<div class="nav-links">
+<a href="#services">Services</a>
+<a href="#framework">Framework</a>
+<a href="#team">Team</a>
+<a href="#apply">Apply</a>
+<a href="#call" class="btn secondary">Book a Call</a>
+</div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero container">
+<div class="reveal">
+<div class="eyebrow">Creator Management • Growth • Partnerships</div>
+<h1>Grow Your Audience. Build Your Brand. Create Your Future.</h1>
+<p>MyGrowthAgency helps ambitious creators transform content into opportunity through personalised guidance, audience growth strategy, brand partnerships and long-term career development.</p>
+<div class="actions">
+<a href="#apply" class="btn primary">Apply For Management</a>
+<a href="#call" class="btn secondary">Book A Discovery Call</a>
+</div>
+<div class="tags">
+<span>Personal Guidance</span>
+<span>Creator-First Support</span>
+<span>Long-Term Careers</span>
+</div>
+</div>
+
+<div class="visual reveal">
+<div class="screen">
+<div class="eyebrow">Creator Journey</div>
+<h3>Content → Audience → Brand → Income</h3>
+<div class="metric"><span>Audience Growth</span><strong>Strategic</strong></div>
+<div class="metric"><span>Brand Positioning</span><strong>Personal</strong></div>
+<div class="metric"><span>Partnerships</span><strong>Aligned</strong></div>
+<div class="metric"><span>Career Building</span><strong>Long-Term</strong></div>
+</div>
+</div>
+</section>
+
+<section class="statement">
+<div class="container reveal">
+<h2>We do not just grow creators. We help build careers.</h2>
+<p>Many agencies focus purely on short-term profit margins. Our focus is helping creators achieve their goals with genuine support, clear strategy and opportunities that make sense for their future.</p>
+</div>
+</section>
+
+<section class="container" id="services">
+<div class="reveal">
+<div class="eyebrow">What We Do</div>
+<h2>Management built around the creator.</h2>
+</div>
+
+<div class="grid services-grid" style="margin-top:35px">
+<div class="card reveal"><small>01</small><h3>Personalised Guidance</h3><p>Support tailored to your content, your goals and the creator career you want to build.</p></div>
+<div class="card reveal"><small>02</small><h3>Content Planning</h3><p>Structured content direction so you can stay consistent, focused and strategic.</p></div>
+<div class="card reveal"><small>03</small><h3>Performance Reviews</h3><p>Understand what is working, what is not and where your next growth opportunity is.</p></div>
+<div class="card reveal"><small>04</small><h3>Brand Partnerships</h3><p>Develop meaningful commercial opportunities that align with your personal brand.</p></div>
+<div class="card wide reveal"><small>05</small><h3>Long-Term Career Development</h3><p>Build a creator career with direction instead of chasing trends with no plan.</p></div>
+</div>
+</section>
+
+<section class="container" id="framework">
+<div class="reveal">
+<div class="eyebrow">Our Framework</div>
+<h2>The path from creator to career.</h2>
+</div>
+
+<div class="timeline">
+<div class="step reveal"><div class="dot"></div><h3>Grow</h3><p>Expand your audience through consistency, positioning and smarter content.</p></div>
+<div class="step reveal"><div class="dot"></div><h3>Build</h3><p>Create a recognisable personal brand that people remember and trust.</p></div>
+<div class="step reveal"><div class="dot"></div><h3>Monetise</h3><p>Turn attention into income through partnerships and aligned opportunities.</p></div>
+<div class="step reveal"><div class="dot"></div><h3>Sustain</h3><p>Build a long-lasting future in the creator economy with proper guidance.</p></div>
+</div>
+</section>
+
+<section class="container">
+<div class="dream-box reveal">
+<div>
+<div class="eyebrow">Who We Work With</div>
+<h2>For creators serious about becoming more than viral.</h2>
+</div>
+<ul>
+<li>Become a full-time creator</li>
+<li>Build a personal brand</li>
+<li>Grow a loyal audience</li>
+<li>Turn content into income</li>
+<li>Become recognised in your niche</li>
+</ul>
+</div>
+</section>
+
+<section class="container" id="team">
+<div class="reveal">
+<div class="eyebrow">Leadership</div>
+<h2>Meet the Managing Directors.</h2>
+</div>
+
+<div class="grid team-grid" style="margin-top:35px">
+<div class="card reveal"><div class="avatar">ZS</div><h3>Zen Sawney</h3><p class="role">Managing Director</p><p>Leading creator development, strategic direction and long-term growth planning.</p></div>
+<div class="card reveal"><div class="avatar">AB</div><h3>Ahmed Bhatti</h3><p class="role">Managing Director</p><p>Supporting creators with audience growth, content planning and performance optimisation.</p></div>
+<div class="card reveal"><div class="avatar">TM</div><h3>Tyler Muttick</h3><p class="role">Managing Director</p><p>Helping creators develop opportunities, relationships and stronger personal brands.</p></div>
+</div>
+</section>
+
+<section class="form-section" id="apply">
+<div class="container form-layout">
+<div class="reveal">
+<div class="eyebrow">Apply For Management</div>
+<h2>Your creator journey starts here.</h2>
+<p>We are looking for ambitious creators who are serious about growth and committed to building a long-term presence online.</p>
+<br>
+<p>Email: <a href="mailto:mygrowthuk@outlook.com"><strong>mygrowthuk@outlook.com</strong></a></p>
+<p>TikTok: <a href="https://www.tiktok.com/@mygrowthuk"><strong>@mygrowthuk</strong></a></p>
+</div>
+
+<form class="reveal" action="mailto:mygrowthuk@outlook.com" method="post" enctype="text/plain">
+<div class="two">
+<input name="Full Name" placeholder="Full Name" required>
+<input name="Email" type="email" placeholder="Email Address" required>
+</div>
+<div class="two">
+<input name="TikTok Username" placeholder="TikTok Username" required>
+<input name="Follower Count" placeholder="Follower Count">
+</div>
+<div class="two">
+<input name="Content Niche" placeholder="Content Niche">
+<input name="Monthly Views" placeholder="Current Monthly Views">
+</div>
+<input name="Current Earnings" placeholder="Current Earnings From Content">
+<textarea name="Biggest Goal" placeholder="What is your biggest creator goal?" required></textarea>
+<textarea name="Why Management" placeholder="Why do you want management?" required></textarea>
+<button class="btn primary" type="submit">Submit Application</button>
+<p class="note">This opens the visitor’s email app and sends the application to MyGrowthAgency.</p>
+</form>
+</div>
+</section>
+
+<section class="container" id="call">
+<div class="call-box reveal">
+<div class="eyebrow">Discovery Call</div>
+<h2>Ready to build your future as a creator?</h2>
+<p>Book a discovery call to learn how MyGrowthAgency can help you grow your audience, build your brand and create your future.</p>
+<a class="btn primary" href="mailto:mygrowthuk@outlook.com?subject=Discovery%20Call%20Request">Book A Discovery Call</a>
+</div>
+</section>
+
+<section class="container">
+<div class="reveal">
+<div class="eyebrow">FAQ</div>
+<h2>Common questions.</h2>
+</div>
+<div class="grid" style="margin-top:30px">
+<details class="reveal"><summary>Do I need a large following to apply?</summary><p>No. We care about ambition, consistency and potential. Creators at different stages can apply.</p></details>
+<details class="reveal"><summary>Do you only work with TikTok creators?</summary><p>TikTok is a key focus, but the goal is to help creators build strong personal brands across the creator economy.</p></details>
+<details class="reveal"><summary>What makes MyGrowthAgency different?</summary><p>Our focus is not purely profit margins. Our focus is helping creators achieve their goals and build sustainable careers.</p></details>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div>
+<div class="logo"><span>MG</span> MyGrowthAgency</div>
+<p>Grow Your Audience. Build Your Brand. Create Your Future.</p>
+</div>
+<div>
+<a href="mailto:mygrowthuk@outlook.com">mygrowthuk@outlook.com</a>
+<a href="https://www.tiktok.com/@mygrowthuk">@mygrowthuk</a>
+</div>
+</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add("show")}
+})
+},{threshold:.15})
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))
+</script>
+
+</body>
+</html>
